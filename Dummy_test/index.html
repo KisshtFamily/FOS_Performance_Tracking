@@ -4,88 +4,472 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FAF9F5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Who is logging in?</title>
 <style>
-:root{--bg:#fff;--card:#fff;--text:#1F1E1D;--muted:#6B6963;--line:#E6E3D8;--accent:#B5532F;color-scheme:light only}
+:root{
+  --bg:#FAF9F5;
+  --card:#FFFFFF;
+  --text:#1F1E1D;
+  --muted:#6B6963;
+  --line:#E6E1D6;
+  --accent:#B5532F;
+  --accent-dark:#8F3B1D;
+  --accent-soft:rgba(181,83,47,.12);
+  color-scheme:light only;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:var(--text);min-height:100vh;min-height:100dvh;overflow-x:hidden}
-#fall{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-main{position:relative;z-index:1;max-width:440px;margin:auto;padding:calc(44px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
-h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
-h1{font-size:clamp(1.9rem,8vw,2.4rem);text-align:center;margin-bottom:8px;animation:rise .3s ease-out both}
-h2{text-align:center;margin-bottom:20px}
-p{color:var(--muted);text-align:center;margin-bottom:24px;animation:rise .3s .05s ease-out both}
+html{
+  background:var(--bg);
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  height:100%;
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:hidden;
+  position:relative;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== Premium Animated Silk Aurora Mesh Background (GPU Accelerated) ===== */
+.bg-aurora{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  background:linear-gradient(135deg,#FFFDF9 0%,#FAF5EC 50%,#F6F0E6 100%);
+}
+.orb{
+  position:absolute;
+  border-radius:50%;
+  will-change:transform;
+  opacity:.55;
+}
+.orb-1{
+  width:72vmax;height:72vmax;
+  top:-30vmax;left:-24vmax;
+  background:radial-gradient(circle,rgba(232,148,108,.48) 0%,rgba(232,148,108,0) 68%);
+  animation:drift1 18s ease-in-out infinite alternate;
+}
+.orb-2{
+  width:68vmax;height:68vmax;
+  bottom:-28vmax;right:-24vmax;
+  background:radial-gradient(circle,rgba(229,192,123,.46) 0%,rgba(229,192,123,0) 68%);
+  animation:drift2 22s ease-in-out infinite alternate;
+}
+.orb-3{
+  width:56vmax;height:56vmax;
+  top:28%;left:32%;
+  background:radial-gradient(circle,rgba(196,178,225,.30) 0%,rgba(196,178,225,0) 66%);
+  animation:drift3 25s ease-in-out infinite alternate;
+}
+@keyframes drift1{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(14vmax,10vmax,0) scale(1.12)}
+}
+@keyframes drift2{
+  0%{transform:translate3d(0,0,0) scale(1.05)}
+  100%{transform:translate3d(-12vmax,-9vmax,0) scale(.94)}
+}
+@keyframes drift3{
+  0%{transform:translate3d(-8vmax,6vmax,0) scale(.95)}
+  100%{transform:translate3d(10vmax,-8vmax,0) scale(1.15)}
+}
+
+/* Subtle Architectural Dot Grid */
+.bg-grid{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:radial-gradient(rgba(130,105,80,.14) 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 45%,#000 30%,transparent 95%);
+  mask-image:radial-gradient(ellipse 85% 75% at 50% 45%,#000 30%,transparent 95%);
+}
+
+/* Twinkling Constellation Canvas */
+#constellation{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* ===== Layout Container ===== */
+main{
+  position:relative;
+  z-index:1;
+  max-width:440px;
+  margin:auto;
+  padding:calc(42px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));
+}
+
+/* Auto Time Greeting Pill */
+.hero-greeting{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin:0 auto 14px;
+  padding:6px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(181,83,47,.16);
+  color:var(--accent-dark);
+  font-size:.82rem;
+  font-weight:600;
+  letter-spacing:.02em;
+  box-shadow:0 4px 12px rgba(120,75,40,.06);
+  animation:rise .32s ease-out both;
+}
+.greeting-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#22A06B;
+  box-shadow:0 0 0 3px rgba(34,160,107,.18);
+}
+.header-wrap{text-align:center;margin-bottom:26px}
+
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.015em}
+h1{
+  font-size:clamp(1.95rem,8vw,2.4rem);
+  color:var(--text);
+  margin-bottom:6px;
+  line-height:1.15;
+  animation:rise .35s ease-out both;
+}
+h2{text-align:center;margin-bottom:18px;font-size:1.55rem}
+.subtitle{
+  color:var(--muted);
+  font-size:.96rem;
+  animation:rise .35s .05s ease-out both;
+}
 button,input{font:inherit}
-button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button{
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  -webkit-user-select:none;
+  user-select:none;
+}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-.role{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 44px 14px 14px;margin-bottom:12px;background:rgba(255,255,255,.94);color:var(--text);border:1px solid var(--line);border-radius:14px;font-size:1.02rem;box-shadow:0 4px 12px rgba(80,50,30,.06);animation:rise .3s ease-out both;transition:transform .12s,border-color .15s}
+/* ===== Premium Role Selection Buttons ===== */
+.role{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:100%;
+  text-align:left;
+  padding:13px 16px 13px 14px;
+  margin-bottom:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(253,251,247,.90) 100%);
+  color:var(--text);
+  border:1px solid rgba(214,205,189,.9);
+  border-radius:16px;
+  font-size:1.02rem;
+  font-weight:600;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.95) inset,
+    0 2px 4px rgba(80,50,30,.04),
+    0 10px 22px -10px rgba(80,50,30,.12);
+  animation:rise .35s ease-out both;
+  transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .2s,background .2s;
+}
 .role:nth-of-type(1){animation-delay:.06s}
 .role:nth-of-type(2){animation-delay:.10s}
 .role:nth-of-type(3){animation-delay:.14s}
 .role:nth-of-type(4){animation-delay:.18s}
 .role:nth-of-type(5){animation-delay:.22s}
-.role::after{content:"›";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.6rem;color:var(--accent)}
-.role:hover{border-color:var(--accent)}
-.role:active{transform:scale(.98)}
-.ico{font-size:1.45rem;width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:rgba(217,119,87,.14)}
-.role small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+
+/* Subtle Glint Sweep on Hover */
+.role::before{
+  content:"";
+  position:absolute;
+  top:0;left:-100%;
+  width:55%;height:100%;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.65) 50%,transparent 100%);
+  transform:skewX(-18deg);
+  transition:left .55s ease;
+  pointer-events:none;
+}
+@media (hover:hover){
+  .role:hover{
+    border-color:rgba(181,83,47,.48);
+    transform:translateY(-2px);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,1) inset,
+      0 14px 28px -10px rgba(181,83,47,.22),
+      0 4px 10px -2px rgba(80,50,30,.08);
+  }
+  .role:hover::before{left:140%}
+  .role:hover .chev{
+    background:var(--accent);
+    color:#fff;
+    border-color:var(--accent);
+    transform:translateX(2px);
+  }
+}
+.role:active{
+  transform:scale(.975);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 4px 10px -4px rgba(80,50,30,.14);
+}
+
+.ico{
+  font-size:1.38rem;
+  width:46px;height:46px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:linear-gradient(145deg,#FFF4EC 0%,#F9E4D5 100%);
+  border:1px solid rgba(181,83,47,.16);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 4px 10px -4px rgba(181,83,47,.22);
+}
+.role-text{flex:1;min-width:0}
+.role-text small{
+  display:block;
+  color:var(--muted);
+  font-size:.82rem;
+  font-weight:400;
+  margin-top:2px;
+}
+.chev{
+  width:30px;height:30px;
+  flex-shrink:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:rgba(181,83,47,.07);
+  border:1px solid rgba(181,83,47,.15);
+  color:var(--accent);
+  font-size:1.15rem;
+  line-height:1;
+  transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
 
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-dialog{width:100%;max-width:440px;margin:auto auto 0;border:1px solid var(--line);border-radius:22px 22px 0 0;background:#fff;color:var(--text);padding:24px 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
-dialog[open]{animation:up .22s ease-out}
-dialog::backdrop{background:rgba(0,0,0,.45)}
+/* ===== Login Dialog (iOS Bottom Sheet + Desktop Modal) ===== */
+dialog{
+  width:100%;
+  max-width:440px;
+  margin:auto auto 0;
+  border:1px solid var(--line);
+  border-radius:24px 24px 0 0;
+  background:rgba(255,255,255,.98);
+  color:var(--text);
+  padding:22px 20px calc(26px + env(safe-area-inset-bottom));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  box-shadow:0 -12px 40px rgba(40,25,15,.14);
+}
+dialog::before{
+  content:"";
+  display:block;
+  width:40px;height:4px;
+  border-radius:999px;
+  background:#DDD6C9;
+  margin:0 auto 18px;
+}
+dialog[open]{animation:up .24s cubic-bezier(.22,1,.36,1)}
+dialog::backdrop{background:rgba(30,24,20,.42)}
 @keyframes up{from{transform:translateY(100%)}}
-@media (min-width:600px){dialog{margin:auto;border-radius:22px}}
+@media (min-width:600px){
+  dialog{margin:auto;border-radius:24px;padding:28px 26px 26px;box-shadow:0 24px 60px rgba(40,25,15,.18)}
+  dialog::before{display:none}
+}
 
-label{display:block;margin-bottom:14px;color:var(--muted)}
-input{display:block;width:100%;margin-top:6px;padding:13px 14px;font-size:16px;background:#FAF9F5;color:var(--text);border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none;transition:border-color .15s}
-input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(217,119,87,.2)}
+label{display:block;margin-bottom:14px;color:var(--muted);font-size:.9rem;font-weight:500}
+input{
+  display:block;
+  width:100%;
+  margin-top:6px;
+  padding:13px 14px;
+  font-size:16px; /* Prevents iPhone Safari auto-zoom */
+  background:#FAF8F3;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:12px;
+  -webkit-appearance:none;
+  appearance:none;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+input:focus{
+  border-color:var(--accent);
+  background:#fff;
+  outline:none;
+  box-shadow:0 0 0 3px rgba(181,83,47,.16);
+}
 .pw{position:relative}
-#eye{position:absolute;right:6px;bottom:6px;background:none;border:0;color:var(--accent);padding:10px;font-size:.9rem;font-weight:500}
-#pwd{padding-right:70px}
+#eye{
+  position:absolute;
+  right:8px;bottom:7px;
+  background:rgba(181,83,47,.08);
+  border:1px solid rgba(181,83,47,.18);
+  border-radius:8px;
+  color:var(--accent-dark);
+  padding:6px 12px;
+  font-size:.82rem;
+  font-weight:600;
+  transition:background .15s,transform .12s;
+}
+#eye:active{transform:scale(.95);background:rgba(181,83,47,.16)}
+#pwd{padding-right:76px}
 
-.btn{width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(181,83,47,.25)}
-.btn:active{opacity:.9}
-.link{background:none;border:0;color:var(--muted);width:100%;padding:14px}
-#panel{display:none}
-.spin{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;vertical-align:middle;animation:spin .6s linear infinite}
+/* ===== Primary CTA Button (.btn) ===== */
+.btn{
+  position:relative;
+  overflow:hidden;
+  width:100%;
+  padding:14px 18px;
+  margin-top:6px;
+  border-radius:14px;
+  border:1px solid rgba(120,42,16,.25);
+  background:linear-gradient(180deg,#C9633B 0%,#B5532F 55%,#9E4322 100%);
+  color:#fff;
+  font-weight:600;
+  font-size:1rem;
+  letter-spacing:.01em;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.32) inset,
+    0 10px 22px -8px rgba(181,83,47,.52),
+    0 3px 6px rgba(120,42,16,.18);
+  transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .18s,filter .18s;
+}
+.btn::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);
+  transform:translateX(-120%);
+  animation:sheen 3.6s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes sheen{
+  0%,62%{transform:translateX(-120%)}
+  100%{transform:translateX(120%)}
+}
+@media (hover:hover){
+  .btn:hover:not(:disabled){
+    filter:brightness(1.04);
+    transform:translateY(-1px);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.38) inset,
+      0 14px 26px -8px rgba(181,83,47,.6),
+      0 4px 10px rgba(120,42,16,.2);
+  }
+}
+.btn:active:not(:disabled){
+  transform:scale(.98);
+  box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 4px 12px -4px rgba(181,83,47,.45);
+}
+.btn:disabled{opacity:.88;cursor:wait}
+
+/* Secondary Ghost Button (#close) */
+.link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  margin-top:10px;
+  padding:12px 14px;
+  border-radius:12px;
+  background:#FAF8F3;
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:.92rem;
+  font-weight:600;
+  transition:background .15s,color .15s,border-color .15s,transform .12s;
+}
+.link:active{transform:scale(.98);background:#F2EFE6}
+@media (hover:hover){
+  .link:hover{background:#F3EFE7;color:var(--text);border-color:#D8D0C0}
+}
+
+/* ===== Post-login Welcome Panel ===== */
+#panel{display:none;text-align:center}
+.panel-card{
+  background:rgba(255,255,255,.94);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:32px 22px;
+  box-shadow:0 12px 30px -12px rgba(80,50,30,.12);
+}
+.panel-card p{color:var(--muted);margin:10px 0 24px;font-size:.95rem}
+
+.spin{
+  display:inline-block;
+  width:18px;height:18px;
+  border:2.2px solid rgba(255,255,255,.35);
+  border-top-color:#fff;
+  border-radius:50%;
+  vertical-align:middle;
+  animation:spin .65s linear infinite;
+}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
 
-<canvas id="fall" aria-hidden="true"></canvas>
+<div class="bg-aurora" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="bg-grid" aria-hidden="true"></div>
+<canvas id="constellation" aria-hidden="true"></canvas>
 
 <main id="home">
-  <h1>Who is logging in?</h1>
-  <p>Apna role chunein</p>
-  <button class="role">Field Officer</button>
-  <button class="role">City Manager</button>
-  <button class="role">State Head</button>
-  <button class="role">Deputy Zonal Head</button>
-  <button class="role">Zonal Head</button>
+  <div class="header-wrap">
+    <div class="hero-greeting" id="heroGreeting">
+      <span class="greeting-dot" aria-hidden="true"></span>
+      <span id="greetingText">Good day</span>
+    </div>
+    <h1>Who is logging in?</h1>
+    <p class="subtitle">Apna role chunein</p>
+  </div>
+
+  <button class="role" type="button">Field Officer</button>
+  <button class="role" type="button">City Manager</button>
+  <button class="role" type="button">State Head</button>
+  <button class="role" type="button">Deputy Zonal Head</button>
+  <button class="role" type="button">Zonal Head</button>
 </main>
 
 <!-- Login ke baad ka matter yahan add karein -->
 <main id="panel">
-  <h1 id="welcome"></h1>
-  <p>Yahan aapka content aayega.</p>
-  <button class="btn" id="logout">Log out</button>
+  <div class="panel-card">
+    <h1 id="welcome"></h1>
+    <p>Yahan aapka dashboard content aayega.</p>
+    <button class="btn" id="logout" type="button">Log out</button>
+  </div>
 </main>
 
 <dialog id="popup" aria-labelledby="roleName">
   <h2 id="roleName"></h2>
   <form id="form">
-    <label>User ID<input id="uid" required autocomplete="username"></label>
-    <label class="pw">Password<input id="pwd" type="password" required autocomplete="current-password"><button type="button" id="eye">Show</button></label>
-    <button class="btn" id="submitBtn">Log in</button>
+    <label>User ID<input id="uid" required autocomplete="username" autocapitalize="none" spellcheck="false" enterkeyhint="next"></label>
+    <label class="pw">Password<input id="pwd" type="password" required autocomplete="current-password" enterkeyhint="go"><button type="button" id="eye">Show</button></label>
+    <button class="btn" id="submitBtn" type="submit">Log in</button>
   </form>
-  <button class="link" id="close">Role badlein</button>
+  <button class="link" id="close" type="button">← Role badlein</button>
 </dialog>
 
 <script>
@@ -100,6 +484,24 @@ const info = {
   'Zonal Head': ['⭐', 'Poore zone ka overview']
 };
 
+// Auto Time-based Greeting
+const getGreeting = () => {
+  const h = new Date().getHours();
+  if (h >= 5 && h < 12) return 'Good morning';
+  if (h >= 12 && h < 17) return 'Good afternoon';
+  return 'Good evening';
+};
+const updateGreetings = () => {
+  const g = getGreeting();
+  $('greetingText').textContent = g;
+  if (role && $('panel').style.display === 'block') {
+    $('welcome').textContent = `${g}, ${role}`;
+  }
+};
+updateGreetings();
+setInterval(updateGreetings, 60000);
+
+// Show/Hide Password
 const showPwd = on => {
   $('pwd').type = on ? 'text' : 'password';
   $('eye').textContent = on ? 'Hide' : 'Show';
@@ -114,10 +516,11 @@ const resetBtn = () => {
   showPwd(false);
 };
 
+// Build Premium Role Buttons
 document.querySelectorAll('.role').forEach(b => {
   const name = b.textContent.trim();
   const [icon, text] = info[name];
-  b.innerHTML = `<span class="ico" aria-hidden="true">${icon}</span><span>${name}<small>${text}</small></span>`;
+  b.innerHTML = `<span class="ico" aria-hidden="true">${icon}</span><span class="role-text">${name}<small>${text}</small></span><span class="chev" aria-hidden="true">›</span>`;
   b.onclick = () => {
     role = name;
     $('roleName').textContent = name + ' login';
@@ -137,21 +540,20 @@ $('form').onsubmit = e => {
   go.disabled = true;
   go.innerHTML = '<span class="spin" aria-label="Loading"></span>';
   timers = [
-    setTimeout(() => go.textContent = '✓ Ho gaya', 350),
+    setTimeout(() => go.textContent = '✓ Ho gaya', 380),
     setTimeout(() => {
       $('popup').close();
-      const h = new Date().getHours();
-      const hi = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-      $('welcome').textContent = `${hi}, ${role}`;
+      $('welcome').textContent = `${getGreeting()}, ${role}`;
       $('home').style.display = 'none';
       $('panel').style.display = 'block';
-    }, 700)
+    }, 760)
   ];
 };
 
 $('logout').onclick = () => {
   $('panel').style.display = 'none';
   $('home').style.display = 'block';
+  updateGreetings();
 };
 
 // Keyboard open hone par popup ko upar rakho (iPhone + Android)
@@ -167,12 +569,12 @@ $('logout').onclick = () => {
   vv.addEventListener('scroll', fit);
 })();
 
-// Lightweight particle background
+// Lightweight Twinkling Constellation Canvas (Auto-pause on hidden tab)
 (() => {
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const c = $('fall'), x = c.getContext('2d');
+  const c = $('constellation'), x = c.getContext('2d');
   if (still || !x) return;
-  let w, h, last = 0, raf;
+  let w, h, raf;
   const size = () => {
     const d = Math.min(window.devicePixelRatio || 1, 1.5);
     w = innerWidth; h = innerHeight;
@@ -181,29 +583,32 @@ $('logout').onclick = () => {
   };
   size();
   addEventListener('resize', size, {passive: true});
-  const make = y => ({x: Math.random() * w, y, r: 1.8 + Math.random() * 1.8, v: 22 + Math.random() * 28, p: Math.random() * 6.3});
-  const bits = Array.from({length: innerWidth < 600 ? 35 : 60}, () => make(Math.random() * h));
-  const draw = t => {
-    const dt = Math.min((t - last) / 1000, .05);
-    last = t;
+  const count = innerWidth < 600 ? 28 : 48;
+  const pts = Array.from({length: count}, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: 1 + Math.random() * 1.6,
+    vx: (Math.random() - .5) * .22,
+    vy: (Math.random() - .5) * .22,
+    phase: Math.random() * 6.28
+  }));
+  const draw = () => {
     x.clearRect(0, 0, w, h);
-    for (const b of bits) {
-      b.y += b.v * dt;
-      b.p += dt * 1.4;
-      if (b.y > h) Object.assign(b, make(-10));
-      const k = Math.max(0, Math.min(b.y / h, 1));
-      const m = Math.min(k * 1.6, 1);
-      x.fillStyle = `rgb(${180 - 100 * m | 0},${185 - 40 * m | 0},${195 + 35 * m | 0})`;
-      x.globalAlpha = k < .65 ? .65 : .65 * (1 - k) / .35;
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy; p.phase += .02;
+      if (p.x < 0) p.x = w; else if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h; else if (p.y > h) p.y = 0;
+      const a = .28 + Math.sin(p.phase) * .2;
+      x.fillStyle = `rgba(181,83,47,${a.toFixed(3)})`;
       x.beginPath();
-      x.arc(b.x + Math.sin(b.p) * 10, b.y, b.r, 0, 6.28);
+      x.arc(p.x, p.y, p.r, 0, 6.28);
       x.fill();
     }
     raf = requestAnimationFrame(draw);
   };
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cancelAnimationFrame(raf);
-    else { last = performance.now(); raf = requestAnimationFrame(draw); }
+    else raf = requestAnimationFrame(draw);
   });
   raf = requestAnimationFrame(draw);
 })();
