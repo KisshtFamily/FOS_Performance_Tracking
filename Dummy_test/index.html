@@ -115,20 +115,22 @@ main{
   padding:calc(42px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));
 }
 
-/* Auto Time Greeting Pill */
+/* Auto Time Greeting + Date Pill */
 .hero-greeting{
   display:inline-flex;
   align-items:center;
-  gap:7px;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:6px 8px;
   margin:0 auto 14px;
   padding:6px 14px;
   border-radius:999px;
   background:rgba(255,255,255,.78);
   border:1px solid rgba(181,83,47,.16);
   color:var(--accent-dark);
-  font-size:.82rem;
+  font-size:.81rem;
   font-weight:600;
-  letter-spacing:.02em;
+  letter-spacing:.015em;
   box-shadow:0 4px 12px rgba(120,75,40,.06);
   animation:rise .32s ease-out both;
 }
@@ -136,7 +138,10 @@ main{
   width:7px;height:7px;border-radius:50%;
   background:#22A06B;
   box-shadow:0 0 0 3px rgba(34,160,107,.18);
+  flex-shrink:0;
 }
+.greeting-sep{opacity:.42}
+#dateText{color:var(--muted);font-weight:500}
 .header-wrap{text-align:center;margin-bottom:26px}
 
 h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.015em}
@@ -193,7 +198,6 @@ button{
 .role:nth-of-type(4){animation-delay:.18s}
 .role:nth-of-type(5){animation-delay:.22s}
 
-/* Subtle Glint Sweep on Hover */
 .role::before{
   content:"";
   position:absolute;
@@ -441,6 +445,8 @@ input:focus{
     <div class="hero-greeting" id="heroGreeting">
       <span class="greeting-dot" aria-hidden="true"></span>
       <span id="greetingText">Good day</span>
+      <span class="greeting-sep" aria-hidden="true">•</span>
+      <span id="dateText"></span>
     </div>
     <h1>Who is logging in?</h1>
     <p class="subtitle">Apna role chunein</p>
@@ -484,16 +490,25 @@ const info = {
   'Zonal Head': ['⭐', 'Poore zone ka overview']
 };
 
-// Auto Time-based Greeting
+// Auto Time-based Greeting + Weekday & Date
 const getGreeting = () => {
   const h = new Date().getHours();
   if (h >= 5 && h < 12) return 'Good morning';
   if (h >= 12 && h < 17) return 'Good afternoon';
   return 'Good evening';
 };
+const formatToday = () => {
+  return new Date().toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+};
 const updateGreetings = () => {
   const g = getGreeting();
   $('greetingText').textContent = g;
+  $('dateText').textContent = formatToday();
   if (role && $('panel').style.display === 'block') {
     $('welcome').textContent = `${g}, ${role}`;
   }
