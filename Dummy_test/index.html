@@ -3,71 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
 <title>Who is logging in?</title>
 <style>
-:root{--bg:#FAF9F5;--card:#fff;--text:#1F1E1D;--muted:#6B6963;--line:#E6E3D8;--accent:#B5532F;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#262624;--card:#30302E;--text:#FAF9F5;--muted:#B4B2A8;--line:#47463F;--accent:#C9653F;color-scheme:dark}}
+:root{--bg:#fff;--card:#fff;--text:#1F1E1D;--muted:#6B6963;--line:#E6E3D8;--accent:#B5532F;color-scheme:light only}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh}
+html{background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:var(--text);min-height:100vh;min-height:100dvh;overflow-x:hidden}
+#fall{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:440px;margin:auto;padding:calc(44px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
 h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
-main{max-width:440px;margin:auto;padding:calc(48px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
-h1{font-size:2rem;text-align:center;margin-bottom:8px}
-p{color:var(--muted);text-align:center;margin-bottom:24px}
+h1{font-size:clamp(1.9rem,8vw,2.4rem);text-align:center;margin-bottom:8px;animation:rise .3s ease-out both}
+h2{text-align:center;margin-bottom:20px}
+p{color:var(--muted);text-align:center;margin-bottom:24px;animation:rise .3s .05s ease-out both}
 button,input{font:inherit}
-button{cursor:pointer}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.role{display:block;width:100%;text-align:left;padding:18px;margin-bottom:12px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;font-size:1.05rem}
+
+.role{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 44px 14px 14px;margin-bottom:12px;background:rgba(255,255,255,.94);color:var(--text);border:1px solid var(--line);border-radius:14px;font-size:1.02rem;box-shadow:0 4px 12px rgba(80,50,30,.06);animation:rise .3s ease-out both;transition:transform .12s,border-color .15s}
+.role:nth-of-type(1){animation-delay:.06s}
+.role:nth-of-type(2){animation-delay:.10s}
+.role:nth-of-type(3){animation-delay:.14s}
+.role:nth-of-type(4){animation-delay:.18s}
+.role:nth-of-type(5){animation-delay:.22s}
+.role::after{content:"›";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.6rem;color:var(--accent)}
 .role:hover{border-color:var(--accent)}
-dialog{width:100%;max-width:440px;margin:auto auto 0;border:1px solid var(--line);border-radius:22px 22px 0 0;background:var(--card);color:var(--text);padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
-dialog[open]{animation:up .25s ease-out}
-dialog::backdrop{background:rgba(0,0,0,.5)}
+.role:active{transform:scale(.98)}
+.ico{font-size:1.45rem;width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:rgba(217,119,87,.14)}
+.role small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+dialog{width:100%;max-width:440px;margin:auto auto 0;border:1px solid var(--line);border-radius:22px 22px 0 0;background:#fff;color:var(--text);padding:24px 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+dialog[open]{animation:up .22s ease-out}
+dialog::backdrop{background:rgba(0,0,0,.45)}
 @keyframes up{from{transform:translateY(100%)}}
 @media (min-width:600px){dialog{margin:auto;border-radius:22px}}
-@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
-h2{text-align:center;margin-bottom:20px}
+
 label{display:block;margin-bottom:14px;color:var(--muted)}
-input{display:block;width:100%;margin-top:6px;padding:14px;font-size:16px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px}
-.btn{width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:600}
+input{display:block;width:100%;margin-top:6px;padding:13px 14px;font-size:16px;background:#FAF9F5;color:var(--text);border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(217,119,87,.2)}
+.pw{position:relative}
+#eye{position:absolute;right:6px;bottom:6px;background:none;border:0;color:var(--accent);padding:10px;font-size:.9rem;font-weight:500}
+#pwd{padding-right:70px}
+
+.btn{width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(181,83,47,.25)}
+.btn:active{opacity:.9}
 .link{background:none;border:0;color:var(--muted);width:100%;padding:14px}
 #panel{display:none}
-
-/* Premium background: dheere chalti warm roshni + halka paper grain */
-body{overflow-x:hidden}
-body::before,body::after{content:"";position:fixed;z-index:-1;width:90vmax;height:90vmax;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(217,119,87,.28),transparent 65%);top:-45vmax;left:-35vmax;animation:drift 14s ease-in-out infinite alternate}
-body::after{top:auto;left:auto;bottom:-50vmax;right:-40vmax;background:radial-gradient(circle,rgba(214,170,100,.25),transparent 65%);animation-duration:18s}
-@keyframes drift{to{transform:translate(18vmax,12vmax) scale(1.15)}}
-html{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
-body{background:none}
-
-/* Entrance animation */
-h1{font-size:clamp(2rem,9vw,2.6rem);animation:rise .7s both}
-main>p{animation:rise .7s .1s both}
-@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(6px)}}
-
-/* Premium role cards */
-.role{position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(80,50,30,.08);animation:rise .6s both;transition:translate .25s,scale .15s,border-color .25s,box-shadow .25s}
-.role:nth-of-type(1){animation-delay:.2s}
-.role:nth-of-type(2){animation-delay:.3s}
-.role:nth-of-type(3){animation-delay:.4s}
-.role:nth-of-type(4){animation-delay:.5s}
-.role:nth-of-type(5){animation-delay:.6s}
-.role::after{content:"›";position:absolute;right:20px;top:50%;translate:0 -50%;font-size:1.6rem;color:var(--accent)}
-.role:hover{translate:0 -3px;box-shadow:0 14px 30px rgba(181,83,47,.22)}
-.role:active{scale:.97}
-.btn{position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(181,83,47,.35)}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35),transparent 65%);transform:translateX(-100%);animation:shine 2.8s infinite}
-@keyframes shine{40%,100%{transform:translateX(100%)}}
-
-/* Popup spring + blur */
-dialog[open]{animation:up .5s cubic-bezier(.2,1.25,.35,1)}
-dialog::backdrop{backdrop-filter:blur(8px)}
-input{transition:border-color .2s,box-shadow .2s}
-input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(217,119,87,.2)}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;vertical-align:middle;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+
+<canvas id="fall" aria-hidden="true"></canvas>
 
 <main id="home">
   <h1>Who is logging in?</h1>
@@ -90,171 +82,130 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(217,119,87,.2)}
   <h2 id="roleName"></h2>
   <form id="form">
     <label>User ID<input id="uid" required autocomplete="username"></label>
-    <label>Password<input id="pwd" type="password" required autocomplete="current-password"></label>
-    <button class="btn">Log in</button>
+    <label class="pw">Password<input id="pwd" type="password" required autocomplete="current-password"><button type="button" id="eye">Show</button></label>
+    <button class="btn" id="submitBtn">Log in</button>
   </form>
   <button class="link" id="close">Role badlein</button>
 </dialog>
 
 <script>
 const $ = id => document.getElementById(id);
-let role = '';
-document.querySelectorAll('.role').forEach(b => b.onclick = () => {
-  role = b.textContent;
-  $('roleName').textContent = role + ' login';
-  $('form').reset();
-  $('popup').showModal();
+let role = '', timers = [];
+
+const info = {
+  'Field Officer': ['🧭', 'Field visits aur daily kaam'],
+  'City Manager': ['🏙️', 'City ki team aur reports'],
+  'State Head': ['🗺️', 'State ka performance'],
+  'Deputy Zonal Head': ['🤝', 'Zone mein sahyog'],
+  'Zonal Head': ['⭐', 'Poore zone ka overview']
+};
+
+const showPwd = on => {
+  $('pwd').type = on ? 'text' : 'password';
+  $('eye').textContent = on ? 'Hide' : 'Show';
+};
+$('eye').onclick = e => { e.preventDefault(); showPwd($('pwd').type === 'password'); };
+
+const resetBtn = () => {
+  timers.forEach(clearTimeout);
+  timers = [];
+  $('submitBtn').disabled = false;
+  $('submitBtn').textContent = 'Log in';
+  showPwd(false);
+};
+
+document.querySelectorAll('.role').forEach(b => {
+  const name = b.textContent.trim();
+  const [icon, text] = info[name];
+  b.innerHTML = `<span class="ico" aria-hidden="true">${icon}</span><span>${name}<small>${text}</small></span>`;
+  b.onclick = () => {
+    role = name;
+    $('roleName').textContent = name + ' login';
+    $('form').reset();
+    resetBtn();
+    $('popup').showModal();
+  };
 });
+
 $('close').onclick = () => $('popup').close();
+$('popup').addEventListener('close', () => { timers.forEach(clearTimeout); timers = []; });
+
 $('form').onsubmit = e => {
   e.preventDefault();
   // Demo: koi bhi ID/password chalega. Asli check server par lagayein.
-  $('popup').close();
-  $('welcome').textContent = 'Welcome, ' + role;
-  $('home').style.display = 'none';
-  $('panel').style.display = 'block';
+  const go = $('submitBtn');
+  go.disabled = true;
+  go.innerHTML = '<span class="spin" aria-label="Loading"></span>';
+  timers = [
+    setTimeout(() => go.textContent = '✓ Ho gaya', 350),
+    setTimeout(() => {
+      $('popup').close();
+      const h = new Date().getHours();
+      const hi = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+      $('welcome').textContent = `${hi}, ${role}`;
+      $('home').style.display = 'none';
+      $('panel').style.display = 'block';
+    }, 700)
+  ];
 };
+
 $('logout').onclick = () => {
   $('panel').style.display = 'none';
   $('home').style.display = 'block';
 };
-</script>
-<style>
-:root{--bg:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#262624}}
-html{background:var(--bg)}
-body::before,body::after{display:none}
-#fall{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-</style>
-<canvas id="fall" aria-hidden="true"></canvas>
-<script>
+
+// Keyboard open hone par popup ko upar rakho (iPhone + Android)
 (() => {
+  const vv = window.visualViewport, d = $('popup');
+  if (!vv) return;
+  const fit = () => {
+    const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop);
+    d.style.marginBottom = kb > 80 ? kb + 'px' : '';
+    d.style.maxHeight = kb > 80 ? vv.height + 'px' : '';
+  };
+  vv.addEventListener('resize', fit);
+  vv.addEventListener('scroll', fit);
+})();
+
+// Lightweight particle background
+(() => {
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const c = $('fall'), x = c.getContext('2d');
-  let w, h, last = 0;
-  function size() {
-    const d = window.devicePixelRatio || 1;
+  if (still || !x) return;
+  let w, h, last = 0, raf;
+  const size = () => {
+    const d = Math.min(window.devicePixelRatio || 1, 1.5);
     w = innerWidth; h = innerHeight;
     c.width = w * d; c.height = h * d;
     x.setTransform(d, 0, 0, d, 0, 0);
-  }
+  };
   size();
-  addEventListener('resize', size);
-  const make = y => ({x: Math.random() * w, y, r: 1.5 + Math.random() * 2,
-    v: 18 + Math.random() * 30, p: Math.random() * 6.3});
-  const bits = Array.from({length: innerWidth < 600 ? 80 : 160},
-    () => make(Math.random() * h));
-  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function draw(t) {
+  addEventListener('resize', size, {passive: true});
+  const make = y => ({x: Math.random() * w, y, r: 1.8 + Math.random() * 1.8, v: 22 + Math.random() * 28, p: Math.random() * 6.3});
+  const bits = Array.from({length: innerWidth < 600 ? 35 : 60}, () => make(Math.random() * h));
+  const draw = t => {
     const dt = Math.min((t - last) / 1000, .05);
     last = t;
     x.clearRect(0, 0, w, h);
     for (const b of bits) {
       b.y += b.v * dt;
-      b.p += dt * 1.5;
+      b.p += dt * 1.4;
       if (b.y > h) Object.assign(b, make(-10));
-      const k = Math.max(0, Math.min(b.y / h, 1));        // 0 upar, 1 neeche
-      const mix = (a, z) => a + (z - a) * Math.min(k * 1.6, 1);
-      x.fillStyle = `rgb(${mix(180, 80)},${mix(185, 145)},${mix(195, 230)})`;
-      x.globalAlpha = k < .65 ? .8 : .8 * (1 - k) / .35;  // neeche gayab
+      const k = Math.max(0, Math.min(b.y / h, 1));
+      const m = Math.min(k * 1.6, 1);
+      x.fillStyle = `rgb(${180 - 100 * m | 0},${185 - 40 * m | 0},${195 + 35 * m | 0})`;
+      x.globalAlpha = k < .65 ? .65 : .65 * (1 - k) / .35;
       x.beginPath();
-      x.ellipse(b.x + Math.sin(b.p) * 12, b.y, b.r, b.r * .6, b.p, 0, 6.3);
+      x.arc(b.x + Math.sin(b.p) * 10, b.y, b.r, 0, 6.28);
       x.fill();
     }
-    if (!still) requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-})();
-</script>
-<style>
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-input{-webkit-appearance:none;appearance:none}
-dialog{overflow-y:auto;overscroll-behavior:contain}
-dialog::backdrop{-webkit-backdrop-filter:blur(8px)}
-@media (hover:none){.role:hover{translate:none}}
-</style>
-<script>
-(() => {
-  // Keyboard khulne par popup ko uske upar rakho (iPhone + Android)
-  const vv = window.visualViewport, d = $('popup');
-  if (!vv) return;
-  function fit() {
-    const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop);
-    d.style.marginBottom = kb > 80 ? kb + 'px' : '';
-    d.style.maxHeight = kb > 80 ? vv.height + 'px' : '';
-  }
-  vv.addEventListener('resize', fit);
-  vv.addEventListener('scroll', fit);
-})();
-</script>
-<style>
-.role,dialog{background:color-mix(in srgb,var(--card) 60%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-dialog{background:color-mix(in srgb,var(--card) 85%,transparent)}
-.role{display:flex;align-items:center;gap:14px;padding:14px 44px 14px 14px}
-.ico{font-size:1.5rem;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:rgba(217,119,87,.14)}
-.role small{display:block;color:var(--muted);font-size:.85rem}
-.pw{position:relative}
-#eye{position:absolute;right:6px;bottom:6px;background:none;border:0;color:var(--accent);padding:10px;font-size:.9rem}
-#pwd{padding-right:72px}
-.spin{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;vertical-align:middle;animation:spin .7s linear infinite}
-@keyframes spin{to{rotate:360deg}}
-</style>
-<script>
-(() => {
-  const info = {
-    'Field Officer': ['🧭', 'Field visits aur daily kaam'],
-    'City Manager': ['🏙️', 'City ki team aur reports'],
-    'State Head': ['🗺️', 'State ka performance'],
-    'Deputy Zonal Head': ['🤝', 'Zone mein sahyog'],
-    'Zonal Head': ['⭐', 'Poore zone ka overview']
+    raf = requestAnimationFrame(draw);
   };
-  const go = $('form').querySelector('.btn');
-  const label = $('pwd').parentElement;
-  label.classList.add('pw');
-  label.insertAdjacentHTML('beforeend', '<button type="button" id="eye">Show</button>');
-  const show = on => {
-    $('pwd').type = on ? 'text' : 'password';
-    $('eye').textContent = on ? 'Hide' : 'Show';
-  };
-  $('eye').onclick = e => { e.preventDefault(); show($('pwd').type === 'password'); };
-
-  let timers = [];
-  const reset = () => {
-    timers.forEach(clearTimeout);
-    go.disabled = false;
-    go.textContent = 'Log in';
-    show(false);
-  };
-  $('popup').addEventListener('close', () => timers.forEach(clearTimeout));
-
-  document.querySelectorAll('.role').forEach(b => {
-    const name = b.textContent, [icon, text] = info[name];
-    b.innerHTML = `<span class="ico" aria-hidden="true">${icon}</span><span>${name}<small>${text}</small></span>`;
-    b.onclick = () => {
-      role = name;
-      $('roleName').textContent = name + ' login';
-      $('form').reset();
-      reset();
-      $('popup').showModal();
-    };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(raf);
+    else { last = performance.now(); raf = requestAnimationFrame(draw); }
   });
-
-  $('form').onsubmit = e => {
-    e.preventDefault();
-    go.disabled = true;
-    go.innerHTML = '<span class="spin" aria-label="Loading"></span>';
-    timers = [
-      setTimeout(() => go.textContent = '✓ Ho gaya', 1100),
-      setTimeout(() => {
-        $('popup').close();
-        const h = new Date().getHours();
-        const hi = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-        $('welcome').textContent = `${hi}, ${role}`;
-        $('home').style.display = 'none';
-        $('panel').style.display = 'block';
-      }, 1800)
-    ];
-  };
+  raf = requestAnimationFrame(draw);
 })();
 </script>
 </body>
